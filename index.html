@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Najmat Al Hudood | Multi-Tenant Enterprise Architecture</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Control Bar -->
+    <header class="control-bar">
+        <div class="logo-section" data-ar="نجمة الحدود - منصة البنية التحتية البرمجية">
+            <div class="logo-icon">
+                <i class="fa-solid fa-cubes-stacked"></i>
+            </div>
+            <div class="logo-text">
+                <h1>Najmat Al Hudood</h1>
+                <p>Enterprise SaaS Infrastructure Architecture</p>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="btn-theme" class="control-btn tooltip-below" data-ar="تغيير المظهر (فاتح / داكن)" title="Toggle Light/Dark Theme">
+                <i class="fa-solid fa-moon"></i> <span>Dark Theme</span>
+            </button>
+            <button id="btn-interactive" class="control-btn active tooltip-below" data-ar="تشغيل/إيقاف حركة البيانات" title="Toggle Animated Traffic Flow">
+                <i class="fa-solid fa-wifi"></i> <span>Live Flow</span>
+            </button>
+            <button id="btn-zoom-fit" class="control-btn tooltip-below" data-ar="ملء الشاشة تلقائياً" title="Fit to Screen">
+                <i class="fa-solid fa-expand"></i> <span>Fit Screen</span>
+            </button>
+            <button id="btn-print" class="control-btn tooltip-below" data-ar="طباعة ورقة A4 عرضية" title="Prepare for A4 Widescreen Print/PDF">
+                <i class="fa-solid fa-print"></i> <span>A4 Widescreen Print</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="workspace">
+        <div class="canvas-scaler" id="canvas-scaler">
+            <div class="canvas" id="architecture-canvas">
+                <!-- Architectural Grid / Dot Pattern Background -->
+                <div class="canvas-grid"></div>
+
+                <!-- SVG Connector Lines Layer -->
+                <svg class="connector-layer" viewBox="0 0 1600 900" width="100%" height="100%">
+                    <defs>
+                        <!-- Arrowheads -->
+                        <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-traffic-arrow)" />
+                        </marker>
+                        
+                        <!-- Accent color arrowheads -->
+                        <marker id="arrow-teal" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-teal-accent)" />
+                        </marker>
+                        <marker id="arrow-orange" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-orange-accent)" />
+                        </marker>
+                        <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-green-accent)" />
+                        </marker>
+                        
+                        <!-- Pulsing glow filters for lines -->
+                        <filter id="glow-teal" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="4" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                        <filter id="glow-orange" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="4" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                        <filter id="glow-green" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="4" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                        
+                        <!-- BI Yellow marker -->
+                        <marker id="arrow-bi" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--color-bi-accent)" />
+                        </marker>
+                    </defs>
+
+                    <!-- Group 1: Global Traffic Layer to Containers (Orthogonal Split) -->
+                    <g class="flow-group flow-traffic" id="flow-nginx-containers">
+                        <!-- Main stem from Nginx down -->
+                        <path d="M 800,145 L 800,170" class="wire wire-main" />
+                        <!-- Horizontal backbone split -->
+                        <path d="M 320,170 L 1280,170" class="wire wire-backbone" />
+                        
+                        <!-- Drop downs into each container -->
+                        <!-- Route 1: To Wholesale (Teal) -->
+                        <path d="M 320,170 L 320,190" class="wire wire-branch tenant-teal-wire" marker-end="url(#arrow-teal)" />
+                        <!-- Route 2: To Construction (Orange) -->
+                        <path d="M 800,170 L 800,190" class="wire wire-branch tenant-orange-wire" marker-end="url(#arrow-orange)" />
+                        <!-- Route 3: To Tours (Green) -->
+                        <path d="M 1280,170 L 1280,190" class="wire wire-branch tenant-green-wire" marker-end="url(#arrow-green)" />
+
+                        <!-- Animated flowing particles (dashes) -->
+                        <path d="M 800,145 L 800,170 L 320,170 L 320,190" class="wire-pulse pulse-teal" />
+                        <path d="M 800,145 L 800,170 L 800,190" class="wire-pulse pulse-orange" />
+                        <path d="M 800,145 L 800,170 L 1280,170 L 1280,190" class="wire-pulse pulse-green" />
+                    </g>
+
+                    <!-- Group 2: App Containers to Databases (Straight Down) -->
+                    <g class="flow-group flow-app-db" id="flow-apps-dbs">
+                        <!-- Wholesale container to Wholesale DB -->
+                        <path d="M 320,610 L 320,665" class="wire wire-db tenant-teal-wire" marker-end="url(#arrow-teal)" />
+                        <path d="M 320,610 L 320,665" class="wire-pulse pulse-teal-db" />
+                        
+                        <!-- Construction container to Construction DB -->
+                        <path d="M 800,610 L 800,665" class="wire wire-db tenant-orange-wire" marker-end="url(#arrow-orange)" />
+                        <path d="M 800,610 L 800,665" class="wire-pulse pulse-orange-db" />
+                        
+                        <!-- Tours container to Tours DB -->
+                        <path d="M 1280,610 L 1280,665" class="wire wire-db tenant-green-wire" marker-end="url(#arrow-green)" />
+                        <path d="M 1280,610 L 1280,665" class="wire-pulse pulse-green-db" />
+                    </g>
+
+                    <!-- Group 3: Isolated DBs to Power BI (Curved Dash Splines Converging) -->
+                    <g class="flow-group flow-db-bi" id="flow-dbs-bi">
+                        <!-- Wholesale DB to Power BI (Curve left-to-center) -->
+                        <path d="M 320,755 C 320,815 650,795 700,815" class="wire wire-bi-dash curve-teal" marker-end="url(#arrow-bi)" />
+                        
+                        <!-- Construction DB to Power BI (Straightish Center) -->
+                        <path d="M 800,755 C 800,810 800,795 800,815" class="wire wire-bi-dash curve-orange" marker-end="url(#arrow-bi)" />
+                        
+                        <!-- Tours DB to Power BI (Curve right-to-center) -->
+                        <path d="M 1280,755 C 1280,815 950,795 900,815" class="wire wire-bi-dash curve-green" marker-end="url(#arrow-bi)" />
+                    </g>
+                </svg>
+
+                <!-- HTML Diagram Elements Layout -->
+                <div class="diagram-elements">
+                    
+                    <!-- 1. Global Traffic Layer (Top Center) -->
+                    <div class="element-node traffic-node tooltip-below" id="nginx-node" data-ar="خادم موازنة الأحمال والتوجيه العالمي NGINX" style="left: 600px; top: 65px; width: 400px; height: 80px;">
+                        <div class="status-indicator-pulse"></div>
+                        <div class="node-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div class="node-content">
+                            <div class="node-tag" data-ar="موزع حركة المرور الذكي">Edge Load Balancer</div>
+                            <div class="node-title" data-ar="بوابة المرور العالمية والحماية">[ GLOBAL TRAFFIC & SECURITY ]</div>
+                            <div class="node-subtitle" data-ar="خادم البروكسي العكسي وتشفير الاتصال الآمن"><span class="mono">NGINX Reverse Proxy / SSL Termination</span></div>
+                        </div>
+                        <div class="port-dot port-bottom" style="left: 50%; bottom: -6px;"></div>
+                    </div>
+
+                    <!-- 2. The 3 Enterprise Containers (Middle Row) -->
+                    <!-- Container 1: Wholesale (Teal Accent) -->
+                    <div class="element-container tenant-card teal-tenant" id="tenant-wholesale" data-ar="بيئة عمل حاوية مبيعات الجملة - المستأجر الأول" style="left: 120px; top: 190px; width: 400px; height: 420px;">
+                        <div class="tenant-badge" data-ar="المستأجر الأول"><i class="fa-solid fa-boxes-packing"></i> Tenant 1</div>
+                        <div class="container-header">
+                            <h3 data-ar="حاوية دوكر 1">DOCKER CONTAINER 1</h3>
+                            <div class="tenant-app-title" data-ar="مبيعات الدواجن بالجملة">Chicken Wholesale</div>
+                        </div>
+                        
+                        <div class="container-body">
+                            <!-- Upper Box: Shared Apps Core -->
+                            <div class="inner-box shared-core-box" id="shared-core-1" data-ar="نواة التطبيقات المشتركة (100% كود موحد للشركات الثلاثة)">
+                                <div class="box-badge" data-ar="النظام الموحد"><i class="fa-solid fa-code-compare"></i> Shared Core</div>
+                                <h4 data-ar="الأنظمة الأساسية الموحدة">SHARED APPS CORE</h4>
+                                <ul>
+                                    <li data-ar="صلاحيات الدخول وإدارة المستخدمين"><span class="emoji">👤</span> Auth & User Roles</li>
+                                    <li data-ar="الموارد البشرية وشؤون الموظفين والرواتب"><span class="emoji">💼</span> HR & Payroll</li>
+                                    <li data-ar="المحاسبة والشؤون المالية والميزانية"><span class="emoji">💵</span> Finance & Accounting</li>
+                                    <li data-ar="إدارة حركة الأساطيل والسيارات المشتركة"><span class="emoji">🚛</span> Fleet Management</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Lower Box: Industry Vertical App -->
+                            <div class="inner-box vertical-app-box teal-box" data-ar="تطبيق مبيعات الدواجن بالجملة والأسطول">
+                                <div class="box-badge" data-ar="تطبيق الأعمال الخاص"><i class="fa-solid fa-tags"></i> Vertical App</div>
+                                <h4 data-ar="نظام مبيعات الدواجن بالجملة">📦 Chicken Wholesale Core</h4>
+                                <ul>
+                                    <li data-ar="إدارة الشراء والمخازن (بأسعار الجملة)"><i class="fa-solid fa-store"></i> Procurement & Stores (Wholesale Prices)</li>
+                                    <li data-ar="أسطول التوصيل المستأجر (إيجار ثابت لكل سيارة)"><i class="fa-solid fa-truck-ramp-box"></i> Rented Delivery Fleet (Fixed Rent Cars)</li>
+                                    <li data-ar="مراقبة سلاسل التبريد والغرف المبردة"><i class="fa-solid fa-temperature-low"></i> Cold-Chain & Cold Room Monitor</li>
+                                    <li data-ar="التدقيق الصحي وجودة سلامة الغذاء (هاسب)"><i class="fa-solid fa-clipboard-check"></i> Quality & HACCP Compliance</li>
+                                    <li data-ar="نظام طلبات وعملاء البيع بالجملة"><i class="fa-solid fa-file-invoice-dollar"></i> Wholesale Order CRM</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="port-dot port-top" style="left: 50%; top: -6px;"></div>
+                        <div class="port-dot port-bottom" style="left: 50%; bottom: -6px;"></div>
+                    </div>
+
+                    <!-- Container 2: Construction (Orange Accent) -->
+                    <div class="element-container tenant-card orange-tenant" id="tenant-construction" data-ar="بيئة عمل حاوية شركة المقاولات - المستأجر الثاني" style="left: 600px; top: 190px; width: 400px; height: 420px;">
+                        <div class="tenant-badge" data-ar="المستأجر الثاني"><i class="fa-solid fa-trowel-bricks"></i> Tenant 2</div>
+                        <div class="container-header">
+                            <h3 data-ar="حاوية دوكر 2">DOCKER CONTAINER 2</h3>
+                            <div class="tenant-app-title" data-ar="شركة المقاولات والإنشاءات">Construction</div>
+                        </div>
+                        
+                        <div class="container-body">
+                            <!-- Upper Box: Shared Apps Core -->
+                            <div class="inner-box shared-core-box" id="shared-core-2" data-ar="نواة التطبيقات المشتركة (100% كود موحد للشركات الثلاثة)">
+                                <div class="box-badge" data-ar="النظام الموحد"><i class="fa-solid fa-code-compare"></i> Shared Core</div>
+                                <h4 data-ar="الأنظمة الأساسية الموحدة">SHARED APPS CORE</h4>
+                                <ul>
+                                    <li data-ar="صلاحيات الدخول وإدارة المستخدمين"><span class="emoji">👤</span> Auth & User Roles</li>
+                                    <li data-ar="الموارد البشرية وشؤون الموظفين والرواتب"><span class="emoji">💼</span> HR & Payroll</li>
+                                    <li data-ar="المحاسبة والشؤون المالية والميزانية"><span class="emoji">💵</span> Finance & Accounting</li>
+                                    <li data-ar="إدارة حركة الأساطيل والسيارات المشتركة"><span class="emoji">🚛</span> Fleet Management</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Lower Box: Industry Vertical App -->
+                            <div class="inner-box vertical-app-box orange-box" data-ar="تطبيق المقاولات وإدارة المشاريع والمعدات">
+                                <div class="box-badge" data-ar="تطبيق الأعمال الخاص"><i class="fa-solid fa-tags"></i> Vertical App</div>
+                                <h4 data-ar="نظام المقاولات والتشييد">🏗️ Construction Core</h4>
+                                <ul>
+                                    <li data-ar="مراحل وجداول المشاريع الزمنية (مخطط جانت)"><i class="fa-solid fa-circle-check"></i> Project Milestones & Gantt</li>
+                                    <li data-ar="سجلات وتدقيق المقاولين من الباطن"><i class="fa-solid fa-users-gear"></i> Subcontractor Verification Logs</li>
+                                    <li data-ar="طلبات توريد المواد (الحديد والخرسانة)"><i class="fa-solid fa-helmet-safety"></i> Material Supply Requisitions</li>
+                                    <li data-ar="إيجار وتخصيص المعدات والآليات الثقيلة"><i class="fa-solid fa-truck-pickup"></i> Machinery Lease & Rentals</li>
+                                    <li data-ar="سجلات السلامة المهنية وتفتيش المواقع (أوشا)"><i class="fa-solid fa-gavel"></i> OSHA Safety & Site Inspections</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="port-dot port-top" style="left: 50%; top: -6px;"></div>
+                        <div class="port-dot port-bottom" style="left: 50%; bottom: -6px;"></div>
+                    </div>
+
+                    <!-- Container 3: Tours & Hajj (Green Accent) -->
+                    <div class="element-container tenant-card green-tenant" id="tenant-tours" data-ar="بيئة عمل حاوية حملات الحج والعمرة - المستأجر الثالث" style="left: 1080px; top: 190px; width: 400px; height: 420px;">
+                        <div class="tenant-badge" data-ar="المستأجر الثالث"><i class="fa-solid fa-kaaba"></i> Tenant 3</div>
+                        <div class="container-header">
+                            <h3 data-ar="حاوية دوكر 3">DOCKER CONTAINER 3</h3>
+                            <div class="tenant-app-title" data-ar="حملات الحج والعمرة والزيارة">Tours & Hajj</div>
+                        </div>
+                        
+                        <div class="container-body">
+                            <!-- Upper Box: Shared Apps Core -->
+                            <div class="inner-box shared-core-box" id="shared-core-3" data-ar="نواة التطبيقات المشتركة (100% كود موحد للشركات الثلاثة)">
+                                <div class="box-badge" data-ar="النظام الموحد"><i class="fa-solid fa-code-compare"></i> Shared Core</div>
+                                <h4 data-ar="الأنظمة الأساسية الموحدة">SHARED APPS CORE</h4>
+                                <ul>
+                                    <li data-ar="صلاحيات الدخول وإدارة المستخدمين"><span class="emoji">👤</span> Auth & User Roles</li>
+                                    <li data-ar="الموارد البشرية وشؤون الموظفين والرواتب"><span class="emoji">💼</span> HR & Payroll</li>
+                                    <li data-ar="المحاسبة والشؤون المالية والميزانية"><span class="emoji">💵</span> Finance & Accounting</li>
+                                    <li data-ar="إدارة حركة الأساطيل والسيارات المشتركة"><span class="emoji">🚛</span> Fleet Management</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Lower Box: Industry Vertical App -->
+                            <div class="inner-box vertical-app-box green-box" data-ar="تطبيق خدمات الحج والعمرة والإسكان والإعاشة">
+                                <div class="box-badge" data-ar="تطبيق الأعمال الخاص"><i class="fa-solid fa-tags"></i> Vertical App</div>
+                                <h4 data-ar="نظام الحج والعمرة والسياحة">🕋 Tours & Hajj Operations</h4>
+                                <ul>
+                                    <li data-ar="بوابة العبور وتتبع حركة المنافذ (المطارات والموانئ)"><i class="fa-solid fa-plane-arrival"></i> Port Transit (Airport/Seaport)</li>
+                                    <li data-ar="حجوزات وتوزيع الغرف الفندقية بمكة والمدينة"><i class="fa-solid fa-hotel"></i> Hotel Bookings & Room Allocations</li>
+                                    <li data-ar="إعاشة وتغذية الحجاج بالمشاعر المقدسة والفنادق"><i class="fa-solid fa-utensils"></i> Pilgrim Catering & Meal Feeding</li>
+                                    <li data-ar="مسار وتنقلات المشاعر المقدسة (منى وعرفات ومزدلفة)"><i class="fa-solid fa-route"></i> Holy Journey Tracker (Sacred Sites)</li>
+                                    <li data-ar="تفويج وجدولة أساطيل الحافلات الموسمية"><i class="fa-solid fa-bus-simple"></i> High-Volume Bus Transit Scheduling</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="port-dot port-top" style="left: 50%; top: -6px;"></div>
+                        <div class="port-dot port-bottom" style="left: 50%; bottom: -6px;"></div>
+                    </div>
+
+                    <!-- 3. The Isolated Database Layer (Lower Middle Row) -->
+                    <!-- DB 1: Wholesale (Teal Cylinder) -->
+                    <div class="database-node-wrap" id="db-wholesale" data-ar="قاعدة بيانات مبيعات الجملة المستقلة والمشفرة (بوسغريس)" style="left: 230px; top: 665px; width: 180px;">
+                        <div class="cylinder-db teal-db">
+                            <div class="cyl-top"></div>
+                            <div class="cyl-mid">
+                                <div class="db-title" data-ar="قاعدة البيانات 1">DOCKER DB 1</div>
+                                <div class="db-desc">PostgreSQL</div>
+                                <div class="db-tenant" data-ar="مبيعات الجملة">Wholesale</div>
+                            </div>
+                            <div class="cyl-bottom"></div>
+                        </div>
+                        <div class="port-dot port-top" style="left: 50%; top: -6px;"></div>
+                        <div class="port-dot port-bottom" style="left: 50%; bottom: -6px;"></div>
+                    </div>
+
+                    <!-- DB 2: Construction (Orange Cylinder) -->
+                    <div class="database-node-wrap" id="db-construction" data-ar="قاعدة بيانات المقاولات المستقلة والمشفرة (بوسغريس)" style="left: 710px; top: 665px; width: 180px;">
+                        <div class="cylinder-db orange-db">
+                            <div class="cyl-top"></div>
+                            <div class="cyl-mid">
+                                <div class="db-title" data-ar="قاعدة البيانات 2">DOCKER DB 2</div>
+                                <div class="db-desc">PostgreSQL</div>
+                                <div class="db-tenant" data-ar="شركة المقاولات">Construction</div>
+                            </div>
+                            <div class="cyl-bottom"></div>
+                        </div>
+                        <div class="port-dot port-top" style="left: 50%; top: -6px;"></div>
+                        <div class="port-dot port-bottom" style="left: 50%; bottom: -6px;"></div>
+                    </div>
+
+                    <!-- DB 3: Tours (Green Cylinder) -->
+                    <div class="database-node-wrap" id="db-tours" data-ar="قاعدة بيانات الحج والعمرة المستقلة والمشفرة (بوسغريس)" style="left: 1190px; top: 665px; width: 180px;">
+                        <div class="cylinder-db green-db">
+                            <div class="cyl-top"></div>
+                            <div class="cyl-mid">
+                                <div class="db-title" data-ar="قاعدة البيانات 3">DOCKER DB 3</div>
+                                <div class="db-desc">PostgreSQL</div>
+                                <div class="db-tenant" data-ar="الحج والعمرة">Tours</div>
+                            </div>
+                            <div class="cyl-bottom"></div>
+                        </div>
+                        <div class="port-dot port-top" style="left: 50%; top: -6px;"></div>
+                        <div class="port-dot port-bottom" style="left: 50%; bottom: -6px;"></div>
+                    </div>
+
+                    <!-- 4. The Reporting Layer (Bottom) -->
+                    <div class="element-node powerbi-node" id="bi-node" data-ar="لوحة تحكم وتدقيق الإدارة التنفيذية الموحدة (باور بي آي)" style="left: 120px; top: 815px; width: 1360px; height: 70px;">
+                        <div class="powerbi-accent-glow"></div>
+                        <div class="bi-icon">
+                            <i class="fa-solid fa-chart-simple"></i>
+                        </div>
+                        <div class="bi-content">
+                            <div class="bi-title" data-ar="لوحة الرقابة والتدقيق العام للمجموعة">📊 EXECUTIVE POWER BI DASHBOARD</div>
+                            <div class="bi-subtitle" data-ar="التدقيق المالي الشامل وتتبع العوائد والأصول للشركات الثلاثة في مكان واحد">Cross-Company Financial Audit, Asset Tracking & ROI Analytics (Converged Real-time Ingestion Layer)</div>
+                        </div>
+                        <div class="bi-badge" data-ar="لوحة الرقابة والتدقيق العام"><i class="fa-solid fa-shield-halved"></i> Global Executive Audit View</div>
+                        <div class="port-dot port-top" style="left: 50%; top: -6px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar / Technical Deep Dive Panel -->
+        <aside class="details-panel" id="details-panel">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-circle-info"></i> Architecture Explorer</h2>
+                <button class="close-panel-btn" id="close-panel"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="panel-body" id="panel-content">
+                <!-- Default welcome message -->
+                <div class="welcome-content">
+                    <p class="guide-intro">This interactive presentation visualizes the multi-tenant setup designed for the owner of <strong>Najmat Al Hudood</strong> to demonstrate perfect code reusability alongside complete tenant database isolation.</p>
+                    
+                    <div class="tip-card">
+                        <h3><i class="fa-solid fa-lightbulb"></i> Presentation Tips:</h3>
+                        <ul>
+                            <li><strong>Hover or Click</strong> any component on the canvas to highlight its exact traffic route and reveal technical deployment details.</li>
+                            <li><strong>Highlight Code Reuse:</strong> Hover over any <em>Shared Apps Core</em> box to see how the exact same core code powers all three distinct corporate verticals.</li>
+                            <li><strong>Prove Isolation:</strong> Click any tenant container to visualize the dedicated, isolated database container proving strict data privacy.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tech-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">3</span>
+                            <span class="stat-lbl">Docker Verticals</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">1</span>
+                            <span class="stat-lbl">Shared Codebase</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">3</span>
+                            <span class="stat-lbl">Isolated DBs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Interactive script -->
+    <script src="script.js"></script>
+</body>
+</html>

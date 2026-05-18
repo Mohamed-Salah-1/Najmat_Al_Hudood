@@ -1,0 +1,1371 @@
+/* ==========================================================================
+   Najmat Al Hudood - Multi-Tenant Architecture Style Sheet
+   Premium Modern Glassmorphism & High-Contrast Presentation Styling
+   ========================================================================== */
+
+:root {
+    /* Base Color Theme (Default Light Blueprint) */
+    --color-bg: #f3f6fa;
+    --color-bg-grid: #e2e8f0;
+    --color-panel-bg: rgba(255, 255, 255, 0.9);
+    --color-card-bg: rgba(255, 255, 255, 0.8);
+    --color-border: rgba(203, 213, 225, 0.7);
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748b;
+    
+    /* Infrastructure Standard Accent (Light Blue/Grey) */
+    --color-infra-bg: #f8fafc;
+    --color-infra-border: #cbd5e1;
+    --color-infra-text: #334155;
+    
+    /* Global Traffic (NGINX/SSL) Node Styles */
+    --color-nginx-bg: #1e293b;
+    --color-nginx-text: #ffffff;
+    --color-nginx-border: #0f172a;
+    
+    /* Tenant Accent Palettes */
+    /* Wholesale (Teal Accent) */
+    --color-teal-accent: #0d9488;
+    --color-teal-bg: rgba(240, 253, 250, 0.75);
+    --color-teal-border: rgba(20, 184, 166, 0.4);
+    --color-teal-text: #115e59;
+    
+    /* Construction (Orange/Amber Accent) */
+    --color-orange-accent: #ea580c;
+    --color-orange-bg: rgba(255, 247, 237, 0.75);
+    --color-orange-border: rgba(249, 115, 22, 0.4);
+    --color-orange-text: #9a3412;
+    
+    /* Tours & Hajj (Green/Emerald Accent) */
+    --color-green-accent: #16a34a;
+    --color-green-bg: rgba(240, 253, 244, 0.75);
+    --color-green-border: rgba(34, 197, 94, 0.4);
+    --color-green-text: #166534;
+    
+    /* Power BI (Gold/Yellow Accent) */
+    --color-bi-accent: #f2c811;
+    --color-bi-bg: linear-gradient(135deg, #f59e0b, #eab308);
+    --color-bi-border: #d97706;
+    --color-bi-text: #0f172a;
+    
+    /* UI System colors */
+    --color-traffic-arrow: #64748b;
+    --color-sidebar-border: #e2e8f0;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.08);
+    --shadow-glow-teal: 0 0 15px rgba(13, 148, 136, 0.3);
+    --shadow-glow-orange: 0 0 15px rgba(234, 88, 12, 0.3);
+    --shadow-glow-green: 0 0 15px rgba(22, 163, 74, 0.3);
+    --font-sans: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ==========================================================================
+   Dark Cyber Blueprint Override
+   ========================================================================== */
+[data-theme="dark"] {
+    --color-bg: #090d16;
+    --color-bg-grid: #1e293b;
+    --color-panel-bg: rgba(13, 18, 30, 0.95);
+    --color-card-bg: rgba(17, 24, 39, 0.7);
+    --color-border: rgba(51, 65, 85, 0.6);
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-text-muted: #64748b;
+    
+    /* Shared Core Infrastructure */
+    --color-infra-bg: rgba(30, 41, 59, 0.5);
+    --color-infra-border: #334155;
+    --color-infra-text: #cbd5e1;
+    
+    /* Global Traffic (NGINX/SSL) Node Styles */
+    --color-nginx-bg: #0f172a;
+    --color-nginx-text: #38bdf8;
+    --color-nginx-border: #38bdf8;
+    
+    /* Tenant Dark Accent Palettes */
+    --color-teal-accent: #14b8a6;
+    --color-teal-bg: rgba(4, 47, 46, 0.6);
+    --color-teal-border: rgba(20, 184, 166, 0.5);
+    --color-teal-text: #2dd4bf;
+    
+    --color-orange-accent: #f97316;
+    --color-orange-bg: rgba(67, 20, 7, 0.6);
+    --color-orange-border: rgba(249, 115, 22, 0.5);
+    --color-orange-text: #fdba74;
+    
+    --color-green-accent: #22c55e;
+    --color-green-bg: rgba(5, 46, 22, 0.6);
+    --color-green-border: rgba(34, 197, 94, 0.5);
+    --color-green-text: #86efac;
+    
+    /* Power BI */
+    --color-bi-accent: #fcd34d;
+    --color-bi-bg: linear-gradient(135deg, #d97706, #b45309);
+    --color-bi-border: #f59e0b;
+    --color-bi-text: #ffffff;
+    
+    --color-traffic-arrow: #334155;
+    --color-sidebar-border: #1e293b;
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 25px 50px rgba(0, 0, 0, 0.5);
+    --shadow-glow-teal: 0 0 25px rgba(20, 184, 166, 0.5);
+    --shadow-glow-orange: 0 0 25px rgba(249, 115, 22, 0.5);
+    --shadow-glow-green: 0 0 25px rgba(34, 197, 94, 0.5);
+}
+
+/* ==========================================================================
+   Core Page Layout
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ==========================================================================
+   Header / Control Bar
+   ========================================================================== */
+.control-bar {
+    height: 65px;
+    background-color: var(--color-panel-bg);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 24px;
+    color: var(--color-teal-accent);
+    animation: rotateCubes 8s infinite linear;
+}
+
+.logo-text h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.logo-text p {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    background-color: var(--color-infra-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    padding: 8px 16px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.control-btn:hover {
+    border-color: var(--color-teal-accent);
+    color: var(--color-text-primary);
+    transform: translateY(-1px);
+}
+
+.control-btn.active {
+    background-color: var(--color-teal-accent);
+    border-color: var(--color-teal-accent);
+    color: #ffffff;
+}
+
+.control-btn.active:hover {
+    background-color: #0b7a70;
+    border-color: #0b7a70;
+}
+
+/* ==========================================================================
+   Main Workspace Layout
+   ========================================================================== */
+.workspace {
+    flex: 1;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Canvas Scaler to center the 16:9 Presentation Frame */
+.canvas-scaler {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    padding: 20px;
+    perspective: 1000px;
+}
+
+/* The Widescreen 16:9 Presentation Canvas */
+.canvas {
+    width: 1600px;
+    height: 900px;
+    min-width: 1600px;
+    min-height: 900px;
+    background-color: var(--color-bg);
+    border-radius: 12px;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-border);
+    transform-origin: center center;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
+    overflow: hidden;
+}
+
+/* DOT GRID / BLUEPRINT PATTERN */
+.canvas-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(var(--color-bg-grid) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: 0;
+    transition: background-image 0.4s ease;
+}
+
+/* ==========================================================================
+   SVG Connector & Traffic Flow Layer
+   ========================================================================== */
+.connector-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Basic Connectors */
+.wire {
+    fill: none;
+    stroke: var(--color-traffic-arrow);
+    stroke-width: 2px;
+    transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.wire-main {
+    stroke-width: 3px;
+}
+
+.wire-backbone {
+    stroke-width: 3.5px;
+}
+
+.wire-branch {
+    stroke-width: 2.5px;
+}
+
+.wire-db {
+    stroke-width: 2.5px;
+}
+
+.wire-bi-dash {
+    stroke-width: 2px;
+    stroke-dasharray: 6, 6;
+}
+
+/* Accent Color Wires (when highlighted or active) */
+.tenant-teal-wire {
+    stroke: var(--color-teal-border);
+}
+.tenant-orange-wire {
+    stroke: var(--color-orange-border);
+}
+.tenant-green-wire {
+    stroke: var(--color-green-border);
+}
+
+.curve-teal {
+    stroke: var(--color-teal-accent);
+}
+.curve-orange {
+    stroke: var(--color-orange-accent);
+}
+.curve-green {
+    stroke: var(--color-green-accent);
+}
+
+/* Flow Particle Pulsing Dash Animations */
+.wire-pulse {
+    fill: none;
+    stroke-width: 3px;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Live Flow Animations */
+.active-flow .wire-pulse {
+    opacity: 0.85;
+}
+
+/* Specific Tenant Dash Arrays and Animations */
+.pulse-teal {
+    stroke: var(--color-teal-accent);
+    stroke-dasharray: 20, 150;
+    animation: flowTeal 4s infinite linear;
+    filter: url(#glow-teal);
+}
+
+.pulse-orange {
+    stroke: var(--color-orange-accent);
+    stroke-dasharray: 20, 150;
+    animation: flowOrange 3.5s infinite linear;
+    filter: url(#glow-orange);
+}
+
+.pulse-green {
+    stroke: var(--color-green-accent);
+    stroke-dasharray: 20, 150;
+    animation: flowGreen 4.5s infinite linear;
+    filter: url(#glow-green);
+}
+
+/* Database-to-DB Pulses */
+.pulse-teal-db {
+    stroke: var(--color-teal-accent);
+    stroke-dasharray: 10, 50;
+    animation: flowTealDb 1.5s infinite linear;
+}
+
+.pulse-orange-db {
+    stroke: var(--color-orange-accent);
+    stroke-dasharray: 10, 50;
+    animation: flowOrangeDb 1.5s infinite linear;
+}
+
+.pulse-green-db {
+    stroke: var(--color-green-accent);
+    stroke-dasharray: 10, 50;
+    animation: flowGreenDb 1.5s infinite linear;
+}
+
+/* Curved BI Ingestions: Rotating Dash Effect */
+.curve-teal, .curve-orange, .curve-green {
+    stroke-dasharray: 8, 8;
+}
+
+.active-flow .curve-teal {
+    animation: rotateDashTeal 25s infinite linear;
+    stroke-width: 2.5px;
+    filter: drop-shadow(0 0 2px var(--color-teal-accent));
+}
+
+.active-flow .curve-orange {
+    animation: rotateDashOrange 20s infinite linear;
+    stroke-width: 2.5px;
+    filter: drop-shadow(0 0 2px var(--color-orange-accent));
+}
+
+.active-flow .curve-green {
+    animation: rotateDashGreen 30s infinite linear;
+    stroke-width: 2.5px;
+    filter: drop-shadow(0 0 2px var(--color-green-accent));
+}
+
+/* Keyframes for flowing dots */
+@keyframes flowTeal {
+    0% { stroke-dashoffset: 250; }
+    100% { stroke-dashoffset: -250; }
+}
+
+@keyframes flowOrange {
+    0% { stroke-dashoffset: 250; }
+    100% { stroke-dashoffset: -250; }
+}
+
+@keyframes flowGreen {
+    0% { stroke-dashoffset: 250; }
+    100% { stroke-dashoffset: -250; }
+}
+
+@keyframes flowTealDb {
+    0% { stroke-dashoffset: 60; }
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes flowOrangeDb {
+    0% { stroke-dashoffset: 60; }
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes flowGreenDb {
+    0% { stroke-dashoffset: 60; }
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes rotateDashTeal {
+    0% { stroke-dashoffset: 500; }
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes rotateDashOrange {
+    0% { stroke-dashoffset: 500; }
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes rotateDashGreen {
+    0% { stroke-dashoffset: 500; }
+    100% { stroke-dashoffset: 0; }
+}
+
+/* ==========================================================================
+   HTML Interactive Diagram Elements
+   ========================================================================== */
+.diagram-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.element-node, .element-container, .database-node-wrap {
+    position: absolute;
+    pointer-events: auto;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.port-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-bg);
+    border: 3px solid var(--color-traffic-arrow);
+    border-radius: 50%;
+    z-index: 5;
+    transform: translate(-50%, 0);
+}
+
+/* 1. Global Traffic & Security (Nginx Box) */
+.traffic-node {
+    background-color: var(--color-nginx-bg);
+    color: var(--color-nginx-text);
+    border: 2px solid var(--color-nginx-border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+    cursor: pointer;
+}
+
+.traffic-node:hover {
+    transform: scale(1.03) translateY(-2px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25), 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+.traffic-node .node-icon {
+    font-size: 28px;
+    color: var(--color-teal-accent);
+}
+
+[data-theme="dark"] .traffic-node .node-icon {
+    color: #38bdf8;
+    filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.4));
+}
+
+.traffic-node .node-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.traffic-node .node-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: 0.7;
+    margin-bottom: 2px;
+}
+
+.traffic-node .node-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.traffic-node .node-subtitle {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.status-indicator-pulse {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #22c55e;
+    animation: statusPulse 2s infinite ease-in-out;
+}
+
+@keyframes statusPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* 2. Container Shapes (Middle Layer) */
+.element-container {
+    background-color: var(--color-card-bg);
+    border: 2px solid var(--color-border);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.element-container:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.tenant-badge {
+    position: absolute;
+    top: -12px;
+    right: 16px;
+    background-color: var(--color-text-primary);
+    color: var(--color-bg);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: var(--shadow-sm);
+}
+
+.container-header h3 {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.tenant-app-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+}
+
+.container-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Inner Core Boxes */
+.inner-box {
+    border-radius: 10px;
+    padding: 10px 14px;
+    position: relative;
+    border: 1px solid var(--color-border);
+}
+
+.box-badge {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 9px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    opacity: 0.7;
+    text-transform: uppercase;
+}
+
+.inner-box h4 {
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.inner-box ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+}
+
+.inner-box li {
+    font-size: 11.5px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Upper Box: Shared Apps Core (Identical light gray in all three containers) */
+.shared-core-box {
+    background-color: var(--color-infra-bg);
+    border-color: var(--color-infra-border);
+    color: var(--color-infra-text);
+}
+
+.shared-core-box h4 {
+    color: var(--color-text-secondary);
+}
+
+.shared-core-box .emoji {
+    font-size: 12px;
+}
+
+/* Lower Box: Industry Vertical App Accent Stylings */
+.vertical-app-box {
+    flex: 1;
+}
+
+.vertical-app-box h4 {
+    font-weight: 800;
+    color: var(--color-text-primary);
+}
+
+.vertical-app-box li i {
+    font-size: 10px;
+    width: 14px;
+    text-align: center;
+}
+
+/* Accent Theming overrides */
+.teal-tenant {
+    border-color: var(--color-teal-border);
+}
+.teal-tenant .tenant-app-title { color: var(--color-teal-accent); }
+.teal-tenant:hover { box-shadow: var(--shadow-glow-teal); border-color: var(--color-teal-accent); }
+.teal-box {
+    background-color: var(--color-teal-bg);
+    border-color: var(--color-teal-border);
+    color: var(--color-teal-text);
+}
+.teal-box li i { color: var(--color-teal-accent); }
+
+.orange-tenant {
+    border-color: var(--color-orange-border);
+}
+.orange-tenant .tenant-app-title { color: var(--color-orange-accent); }
+.orange-tenant:hover { box-shadow: var(--shadow-glow-orange); border-color: var(--color-orange-accent); }
+.orange-box {
+    background-color: var(--color-orange-bg);
+    border-color: var(--color-orange-border);
+    color: var(--color-orange-text);
+}
+.orange-box li i { color: var(--color-orange-accent); }
+
+.green-tenant {
+    border-color: var(--color-green-border);
+}
+.green-tenant .tenant-app-title { color: var(--color-green-accent); }
+.green-tenant:hover { box-shadow: var(--shadow-glow-green); border-color: var(--color-green-accent); }
+.green-box {
+    background-color: var(--color-green-bg);
+    border-color: var(--color-green-border);
+    color: var(--color-green-text);
+}
+.green-box li i { color: var(--color-green-accent); }
+
+
+/* ==========================================================================
+   3. The Isolated Database Layer (Cylinders)
+   ========================================================================== */
+.database-node-wrap {
+    cursor: pointer;
+}
+
+.database-node-wrap:hover {
+    transform: translateY(-4px) scale(1.05);
+}
+
+.cylinder-db {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.06));
+    transition: filter 0.3s ease;
+}
+
+.database-node-wrap:hover .cylinder-db {
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.12));
+}
+
+.cyl-top {
+    width: 140px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid;
+    position: relative;
+    z-index: 3;
+}
+
+.cyl-mid {
+    width: 140px;
+    height: 70px;
+    border-left: 2px solid;
+    border-right: 2px solid;
+    margin-top: -12px;
+    margin-bottom: -12px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.cyl-bottom {
+    width: 140px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid;
+    z-index: 1;
+}
+
+.db-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+}
+
+.db-desc {
+    font-size: 13px;
+    font-weight: 800;
+    margin: 2px 0;
+}
+
+.db-tenant {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background-color: var(--color-card-bg);
+}
+
+/* Database Accent Styling Override */
+.teal-db .cyl-top { background-color: #14b8a6; border-color: #0d9488; }
+.teal-db .cyl-mid { background: linear-gradient(to bottom, #14b8a6, #0f766e); border-color: #0d9488; color: #ffffff; }
+.teal-db .cyl-bottom { background-color: #0f766e; border-color: #0d9488; }
+.teal-db .db-tenant { color: #0d9488; }
+.db-wholesale:hover { filter: drop-shadow(0 0 15px rgba(20, 184, 166, 0.4)); }
+
+.orange-db .cyl-top { background-color: #f97316; border-color: #ea580c; }
+.orange-db .cyl-mid { background: linear-gradient(to bottom, #f97316, #c2410c); border-color: #ea580c; color: #ffffff; }
+.orange-db .cyl-bottom { background-color: #c2410c; border-color: #ea580c; }
+.orange-db .db-tenant { color: #ea580c; }
+.db-construction:hover { filter: drop-shadow(0 0 15px rgba(249, 115, 22, 0.4)); }
+
+.green-db .cyl-top { background-color: #22c55e; border-color: #16a34a; }
+.green-db .cyl-mid { background: linear-gradient(to bottom, #22c55e, #15803d); border-color: #16a34a; color: #ffffff; }
+.green-db .cyl-bottom { background-color: #15803d; border-color: #16a34a; }
+.green-db .db-tenant { color: #16a34a; }
+.db-tours:hover { filter: drop-shadow(0 0 15px rgba(34, 197, 94, 0.4)); }
+
+
+/* ==========================================================================
+   4. Executive Power BI Dashboard (Bottom Row)
+   ========================================================================== */
+.powerbi-node {
+    background: var(--color-bi-bg);
+    color: var(--color-bi-text);
+    border: 2px solid var(--color-bi-border);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(217, 119, 6, 0.15);
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+.powerbi-accent-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transform: translateX(-100%);
+    animation: shineLight 4s infinite ease-in-out;
+}
+
+@keyframes shineLight {
+    0% { transform: translateX(-100%); }
+    20%, 100% { transform: translateX(100%); }
+}
+
+.powerbi-node:hover {
+    transform: scale(1.01) translateY(-2px);
+    box-shadow: 0 15px 35px rgba(217, 119, 6, 0.25), 0 0 20px rgba(242, 200, 17, 0.3);
+}
+
+.powerbi-node .bi-icon {
+    font-size: 32px;
+    background-color: var(--color-text-primary);
+    color: var(--color-bi-accent);
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.powerbi-node .bi-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.powerbi-node .bi-title {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.powerbi-node .bi-subtitle {
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.bi-badge {
+    margin-left: auto;
+    background-color: rgba(15, 23, 42, 0.1);
+    color: var(--color-text-primary);
+    border: 1px solid rgba(15, 23, 42, 0.15);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.2px;
+}
+
+[data-theme="dark"] .bi-badge {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* ==========================================================================
+   Details Sidebar Panel
+   ========================================================================== */
+.details-panel {
+    width: 380px;
+    background-color: var(--color-panel-bg);
+    border-left: 1px solid var(--color-sidebar-border);
+    backdrop-filter: blur(15px);
+    display: flex;
+    flex-direction: column;
+    z-index: 80;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.05);
+    transform: translateX(0);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.details-panel.collapsed {
+    transform: translateX(100%);
+    position: absolute;
+    right: 0;
+    height: 100%;
+}
+
+.panel-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.close-panel-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.close-panel-btn:hover {
+    background-color: var(--color-border);
+    color: var(--color-text-primary);
+}
+
+.panel-body {
+    padding: 24px;
+    flex: 1;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+}
+
+.welcome-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.guide-intro {
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+
+.tip-card {
+    background-color: var(--color-infra-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.tip-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tip-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tip-card li {
+    font-size: 12.5px;
+    position: relative;
+    padding-left: 12px;
+}
+
+.tip-card li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--color-teal-accent);
+    font-weight: 800;
+}
+
+.tech-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.stat-item {
+    flex: 1;
+    background-color: var(--color-infra-bg);
+    border: 1px solid var(--color-border);
+    padding: 12px 6px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.stat-num {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--color-teal-accent);
+}
+
+.stat-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+/* Interactive Detail Card inside sidebar */
+.detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeInSlide 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.detail-card .header-part {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 2px solid;
+    padding-bottom: 12px;
+}
+
+.detail-card .header-part i {
+    font-size: 24px;
+}
+
+.detail-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.detail-card .meta-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.detail-card .sec-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-primary);
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.detail-card code {
+    font-family: var(--font-mono);
+    background-color: var(--color-infra-bg);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.detail-card p {
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+}
+
+.detail-card .tech-stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.detail-card .stack-pill {
+    background-color: var(--color-infra-bg);
+    border: 1px solid var(--color-border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.detail-card .stack-pill i {
+    font-size: 10px;
+}
+
+/* ==========================================================================
+   Interactive State Styling (Dimming & Highlighting)
+   ========================================================================== */
+.canvas.focus-active .element-node,
+.canvas.focus-active .element-container,
+.canvas.focus-active .database-node-wrap {
+    opacity: 0.35;
+    filter: blur(1.5px);
+}
+
+.canvas.focus-active .wire,
+.canvas.focus-active .wire-bi-dash {
+    opacity: 0.15 !important;
+}
+
+/* Highly highlighted elements */
+.canvas.focus-active .element-node.focused,
+.canvas.focus-active .element-container.focused,
+.canvas.focus-active .database-node-wrap.focused {
+    opacity: 1 !important;
+    filter: blur(0) !important;
+    z-index: 30;
+}
+
+/* Highlighted wires */
+.canvas.focus-active .wire.focused {
+    opacity: 1 !important;
+    stroke-width: 3.5px;
+}
+
+.canvas.focus-active .wire-bi-dash.focused {
+    opacity: 1 !important;
+    stroke-width: 3.5px;
+}
+
+/* Shared Core Highlight state (glowing all cores together) */
+.shared-highlight-active .shared-core-box {
+    animation: sharedCoreGlow 1.5s infinite alternate ease-in-out;
+    border-color: #38bdf8 !important;
+    z-index: 40;
+}
+
+@keyframes sharedCoreGlow {
+    0% { box-shadow: 0 0 5px rgba(56, 189, 248, 0.2); background-color: var(--color-infra-bg); }
+    100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.7); background-color: rgba(56, 189, 248, 0.08); }
+}
+
+.shared-highlight-active .element-container:not(.focused) {
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+
+/* ==========================================================================
+   Print Optimization & A4 Landscape Widescreen Setup
+   ========================================================================== */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        overflow: visible;
+        height: auto;
+        width: auto;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .control-bar, .details-panel, .controls {
+        display: none !important;
+    }
+    
+    .workspace {
+        padding: 0 !important;
+        margin: 0 !important;
+        background-color: #ffffff !important;
+        width: 100vw;
+        height: 100vh;
+        display: block !important;
+    }
+    
+    .canvas-scaler {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        transform: none !important;
+    }
+    
+    .canvas {
+        width: 1120px !important; /* A4 aspect ratio base scaling */
+        height: 630px !important;
+        min-width: 1120px !important;
+        min-height: 630px !important;
+        border: none !important;
+        box-shadow: none !important;
+        background-color: #ffffff !important;
+        transform: scale(1) !important;
+        left: 0 !important;
+        top: 0 !important;
+    }
+
+    /* Recalculate coordinates for elements on scale */
+    /* Handled gracefully because SVG viewBox of 1600x900 handles scaling beautifully! */
+    .canvas-grid {
+        background-image: radial-gradient(#cbd5e1 1px, transparent 1px) !important;
+    }
+
+    /* Print-specific layout scaling overrides using container sizing */
+    .element-node, .element-container, .database-node-wrap {
+        /* Scale down absolute elements proportionally inside the 1120px canvas */
+        transform-origin: top left;
+        transform: scale(0.7);
+    }
+    
+    /* Absolute repositioning inside scale */
+    #nginx-node { left: 420px !important; top: 45.5px !important; }
+    #tenant-wholesale { left: 84px !important; top: 133px !important; }
+    #tenant-construction { left: 420px !important; top: 133px !important; }
+    #tenant-tours { left: 756px !important; top: 133px !important; }
+    #db-wholesale { left: 161px !important; top: 465px !important; }
+    #db-construction { left: 497px !important; top: 465px !important; }
+    #db-tours { left: 833px !important; top: 465px !important; }
+    #bi-node { left: 84px !important; top: 570px !important; width: 952px !important; height: 52px !important; }
+    
+    /* Turn off active glows for high contrast print */
+    .powerbi-accent-glow {
+        display: none !important;
+    }
+    
+    .wire-pulse {
+        display: none !important;
+    }
+    
+    .wire {
+        stroke: #334155 !important;
+        opacity: 1 !important;
+    }
+}
+
+/* ==========================================================================
+   5. Arabic Interactive Tooltips (Presenters Utility)
+   ========================================================================== */
+li[data-ar], .logo-section[data-ar], .controls button[data-ar], .bi-badge[data-ar], .container-header h3[data-ar], .tenant-app-title[data-ar], h4[data-ar], .node-title[data-ar], .node-subtitle[data-ar], .bi-title[data-ar], .bi-subtitle[data-ar] {
+    position: relative;
+}
+
+[data-ar]::after {
+    content: attr(data-ar);
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: rgba(15, 23, 42, 0.96);
+    color: #ffffff;
+    border: 1px solid rgba(56, 189, 248, 0.4); /* Neon cyber border */
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 10px rgba(56, 189, 248, 0.2);
+    z-index: 99999;
+    direction: rtl;
+    text-align: center;
+}
+
+/* Tooltip Arrow */
+[data-ar]::before {
+    content: "";
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    border-width: 6px;
+    border-style: solid;
+    border-color: rgba(15, 23, 42, 0.96) transparent transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 99999;
+}
+
+[data-ar]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+[data-ar]:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Top nodes or cards (NGINX, header buttons, etc.) need tooltips to show BELOW to avoid clipping */
+.tooltip-below[data-ar]::after {
+    bottom: auto;
+    top: 130%;
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+.tooltip-below[data-ar]::before {
+    bottom: auto;
+    top: 115%;
+    border-color: transparent transparent rgba(15, 23, 42, 0.96) transparent;
+}
